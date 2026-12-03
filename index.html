@@ -936,7 +936,7 @@ const toBase64 = f => new Promise((ok, ko) => {
 async function payload() {
   // Une entrée par question, dans l'ordre du chatbot (vide si la question ne s'appliquait pas)
   const champs = FLOW.filter(q => q.label && q.type !== "rules").map(q => ({
-    label: q.label, value: (!q.when || q.when(answers)) && q.id in answers ? String(answers[q.id] ?? "") : "",
+    id: q.id, label: q.label, value: (!q.when || q.when(answers)) && q.id in answers ? String(answers[q.id] ?? "") : "",
   }));
   const pf = files.portfolio;
   return {
