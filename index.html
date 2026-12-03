@@ -74,7 +74,9 @@
   .sig-img { display: block; max-width: 240px; width: 100%; margin: 10px 0; border-bottom: 1px solid var(--ink); }
   .mono { font: 400 11px ui-monospace, Menlo, Consolas, monospace; word-break: break-all; }
   .rules h3 { margin: 16px 0 8px; color: var(--pink); } .rules h3:first-child { margin-top: 0; }
-  .rules h4 { margin: 14px 0 6px; font-size: 13px; }
+  .rules h4 { margin: 22px 0 8px; font: 400 19px/1.1 Garara9, Lexend, serif; }
+  .rules h3 + h4 { margin-top: 10px; }
+  .prog { margin: 0 0 10px; padding-left: 18px; } .prog li { margin-bottom: 4px; }
   .rules:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
   .tag { font: 600 10px Lexend; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid rgba(13,13,13,.3); padding: 4px 7px; }
   .prep { margin: 0 0 10px; padding-left: 0; list-style: none; display: grid; gap: 6px; }
@@ -162,7 +164,7 @@
   </header>
   <div class="bar"><i id="bar"></i></div>
   <main class="feed" id="feed" aria-live="polite">
-    <div class="intro"><h1>Vol.4</h1><p>Candidature exposant·e · juin 2027</p></div>
+    <div class="intro"><h1>Vol.4</h1><p>Candidature exposant.e, juin 2027</p></div>
   </main>
   <div class="dock" id="dock"></div>
 </div>
@@ -187,7 +189,7 @@ const solo = a => a.formule === "Stand solo";
 const nous = a => solo(a) ? "toi" : "vous";
 
 const FLOW = [
-  { say: ["Hello 👋 On remplit ta candidature ensemble, une question à la fois.",
+  { say: ["Hello 🕺✨ On remplit ta candidature ensemble, une question à la fois.",
           "Tes réponses s'enregistrent au fur et à mesure : tu peux t'arrêter et revenir plus tard. Pour changer une réponse, touche simplement ta bulle.",
           "On commence par la personne responsable du stand, en général celle qui remplit ce dossier.",
           "Quelle est ton adresse mail ? Toutes nos communications sur ta candidature passeront par elle."],
@@ -202,7 +204,7 @@ const FLOW = [
   { say: ["Comment veux-tu qu'on t'appelle ? Un nom d'usage, un pseudo…"],
     id: "usage", label: "Nom d'usage", type: "text", placeholder: "Nom d'usage ou pseudo", optional: "Comme mon prénom" },
 
-  { say: [a => `Enchanté·e ${a.usage || a.prenomCivil} ! Quels sont tes pronoms ? Tu peux en choisir plusieurs.`],
+  { say: [a => `Enchanté.e ${a.usage || a.prenomCivil} ! Quels sont tes pronoms ? Tu peux en choisir plusieurs.`],
     id: "pronom", label: "Pronoms", type: "multi", options: ["Il", "Elle", "Iel", "Autre"], other: "Autre", optional: "Je préfère ne pas répondre" },
 
   { say: ["Ton numéro de téléphone ?"],
@@ -211,7 +213,7 @@ const FLOW = [
   { say: ["Et ton adresse postale complète ?"],
     id: "adresse", label: "Adresse postale", type: "long", rows: 2, placeholder: "Numéro, rue, code postal, ville", min: 10, autocomplete: "street-address" },
 
-  { say: ["Passons au stand 🎪", "Tu exposes seul·e, en duo ou en collectif ?"],
+  { say: ["Passons au stand 🕺✨", "Tu exposes seul.e, en duo ou en collectif ?"],
     id: "formule", label: "Formule", type: "choice", options: ["Stand solo", "Stand duo", "Collectif"],
     set: { "Stand solo": { nbArtistes: "1" }, "Stand duo": { nbArtistes: "2" } } },
 
@@ -223,7 +225,7 @@ const FLOW = [
     id: "stand", label: "Nom du stand", type: "text", placeholder: "Nom du stand" },
 
   { say: [a => `C'est le moment de nous parler de ${nous(a)} et de ${solo(a) ? "ta" : "votre"} pratique artistique ! On veut avoir une idée globale de qui ${solo(a) ? "tu es et de ce que tu proposes" : "vous êtes et de ce que vous proposez"}.`,
-          "Tu peux aussi nous dire que tu es fan des céréales au micro-ondes, on sera ravi·es de l'apprendre 🥣"],
+          "Tu peux aussi nous dire que tu es fan des céréales au micro-ondes, on sera ravie de l'apprendre 🕺✨"],
     id: "description", label: "Description", type: "long", placeholder: "Écris comme tu parles…", min: 40 },
 
   { say: [a => solo(a) ? "Ton pseudo, ton nom d'artiste ?" : "Les pseudos (noms d'artistes) de chaque personne qui expose ?"],
@@ -235,23 +237,23 @@ const FLOW = [
   { say: [a => solo(a) ? "Le lien de ton Instagram ? Tu peux aussi juste écrire ton @." : "Les liens Instagram de chaque artiste ? Tu peux aussi juste écrire les @, séparés par une virgule."],
     id: "instagram", label: "Instagram", type: "insta", placeholder: "instagram.com/toncompte ou @toncompte", optional: "Pas d'Instagram" },
 
-  { say: ["Tu as déjà fait des marchés de créateur·rices ? Ça n'a aucun impact sur la sélection."],
+  { say: ["Tu as déjà fait des marchés de créateur.rices ? Ça n'a aucun impact sur la sélection."],
     id: "experience", label: "Expérience des marchés", type: "choice", options: ["Oui, plusieurs", "Pas beaucoup", "Non, ce sera mon premier"] },
 
   { say: ["Quelle taille de stand tu voudrais ? Chaque stand comprend 1 pass."],
     id: "taille", label: "Taille du stand", type: "choice",
-    options: ["Stand moyen · 120 × 60 cm · petite table + 1 chaise · 1 pass inclus · 100 €",
-              "Stand grand · 180 × 60 cm · table standard + 2 chaises · 1 pass inclus · 150 €"] },
+    options: ["Stand moyen : 120 × 60 cm, petite table, 1 pass inclus, 100 €",
+              "Stand grand : 180 × 60 cm, table standard, 1 pass inclus, 150 €"] },
 
   { say: ["Tu as besoin d'un raccordement électrique sur le stand ?"],
     id: "elec", label: "Électricité", type: "choice", options: ["Oui", "Non", "Je ne sais pas encore"] },
 
   { say: ["Tu veux des pass en plus ? C'est 20 € le pass.",
-          "Un pass donne droit, par personne, à 1 repas par jour (option végétarienne et végane), 2 boissons par jour et une invitation à la soirée d'ouverture.",
+          "Un pass donne droit, par personne, à 1 repas par jour (option végétarienne et végane), 2 boissons par jour et une invitation à la soirée d'ouverture.", "La soirée d'ouverture est gratuite, et les repas sont à prix de courses, sans marge de notre part.",
           "Si vous êtes plusieurs artistes sur un grand stand, chaque artiste en plus doit avoir son pass. Et 4 personnes maximum par stand."],
     id: "pass", label: "Pass supplémentaires", type: "choice", options: ["Non", "1", "2", "3", "Je ne sais pas encore"] },
 
-  { say: ["Tu as déjà animé un atelier créatif, ou ça te tenterait d'en tenir un ? Les artistes qui animent des ateliers sont rémunéré·es."],
+  { say: ["Tu as déjà animé un atelier créatif, ou ça te tenterait d'en tenir un ? Les artistes qui animent des ateliers sont rémunéré.e.s."],
     id: "atelier", label: "Atelier créatif", type: "choice",
     options: ["Oui", "Non", "Jamais fait, mais ça m'intéresse (moi ou quelqu'un du stand)"] },
 
@@ -271,133 +273,141 @@ const FLOW = [
   { say: [a => `Merci ${a.usage || a.prenomCivil} ! Voilà ta candidature. Relis-la tranquillement : une fois envoyée, on ne pourra plus la modifier.`],
     id: "_recap", type: "recap" },
 
-  { say: ["Bon à savoir : si ta candidature est retenue, on te demandera ensuite un visuel de présentation pour chaque exposant·e, une description pour les réseaux et le site, et vos réseaux.",
-          "Dernière étape : signer le règlement. Il sert de contrat entre toi et l'association 👇"],
+  { say: ["Bon à savoir : si ta candidature est retenue, on te demandera ensuite un visuel de présentation pour chaque exposant.e, une description pour les réseaux et le site, et vos réseaux.",
+          "Dernière étape : signer le règlement. Il sert de contrat entre toi et l'association 🕺✨"],
     id: "reglement", label: "Règlement", type: "rules" },
 
-  { say: ["C'est signé ✍️ Il ne te reste plus qu'à envoyer ta candidature."],
+  { say: ["C'est signé 🕺✨ Il ne te reste plus qu'à envoyer ta candidature."],
     id: "_send", type: "send" },
 ];
 
 /* Écran d'accueil : ce qu'il faut avoir sous la main avant de commencer */
 const PREPA = [
-  "Ton portfolio en PDF, 10 Mo maximum, à jour et représentatif. En duo ou en collectif : tout le monde dans un seul et même PDF.",
-  "Une description de toi et de ta pratique artistique (on te la demandera dans le chat)",
-  "Le lien Instagram de chaque artiste du stand",
-  "Les pseudos d'artiste et les pseudos Discord de chaque personne qui expose",
-  "Ton adresse postale complète et ton numéro de téléphone",
+  "Ton portfolio en PDF, 10 Mo maximum, à jour et représentatif de ta candidature. Solo, en duo ou en collectif : tout le monde dans un seul et même PDF.",
+  "Une description de toi/vous et de ta/votre pratique artistique (on la demandera plus loin).",
+  "Le lien Instagram de chaque artiste du stand.",
+  "Les pseudos d'artiste et les pseudos Discord de chaque personne qui expose.",
+  "Ton adresse postale complète et ton numéro de téléphone.",
 ];
 
 /* Écran d'accueil : les stands et ce que comprend un pass */
 const STANDS = `
   <h3>Les stands et les pass</h3>
   <ul class="prep">
-    <li><b>Stand moyen</b> (120 × 60 cm) : petite table + 1 chaise, 1 pass stand inclus : <b>100 €</b></li>
-    <li><b>Stand grand</b> (180 × 60 cm) : table standard + 2 chaises, 1 pass stand inclus : <b>150 €</b></li>
+    <li><b>Stand moyen</b> (120 × 60 cm) : petite table, 1 pass stand inclus : <b>100 €</b></li>
+    <li><b>Stand grand</b> (180 × 60 cm) : table standard, 1 pass stand inclus : <b>150 €</b></li>
   </ul>
+  <p>Les chaises dont tu as besoin ne sont pas facturées.</p>
   <p><b>Un pass donne droit, par personne :</b> à 1 repas par jour (option végétarienne et végane), à 2 boissons par jour et à une invitation pour la soirée d'ouverture.</p>
+  <p>Les pass sont avantageux : l'invitation à la soirée d'ouverture est <b>gratuite</b>, et les repas sont facturés <b>à prix de courses, sans marge de notre part</b>.</p>
   <p>Un pass supplémentaire coûte <b>20 €</b>. Si vous êtes plusieurs artistes sur un grand stand, chaque artiste en plus doit avoir un pass. Il ne peut pas y avoir plus de 4 personnes sur un même stand.</p>`;
 
-/* Écran d'accueil : infos de l'événement (texte du formulaire) */
+/* Écran d'accueil : texte du formulaire d'origine, mot pour mot (seules les dates ont été corrigées) */
 const INFOS = `
-  <h3>Nexus Station Vol.4 · juin 2027 🕺✨</h3>
-  <p><b>Candidatures</b> du 02 décembre au 03 janvier 2026 à 23h59 (UTC+1, heure d'hiver en France métropolitaine).<br>
-  <b>Sélection</b> par vote d'un jury, après la fermeture des candidatures. La date de réponse n'a aucune incidence sur la sélection !<br>
-  <b>Ouvert à</b> tous·tes les créateur·rices et collectifs : illustration, graphisme, BD, tatouage, design, volume, bijoux.</p>
-  <p><b>Programme</b><br>
-  Vendredi 11 juin 2027 : DJ set d'ouverture le soir<br>
-  Samedi 12 juin 2027 : ateliers créatifs + autres activités, marché de créateur·rices toute la journée<br>
-  Dimanche 13 juin 2027 : ateliers créatifs + autres activités, marché de créateur·rices toute la journée</p>
-  <p><b>Lieu</b> : L'Aiguillage (aux Frigos de Paris), 19 rue des Frigos, 75013 Paris</p>
-  <p class="soft">L'association Nexus Station se réserve le droit d'accepter ou de refuser toute candidature selon la cohérence artistique entre les exposant.e.s et les contraintes d'espace. Un refus ne signifie pas que ton travail ne nous a pas touché·es : diversité graphique, mixité, diversité des médiums… beaucoup de facteurs entrent en jeu. En cas de refus, retente ta chance aux prochaines éditions !</p>
-  <p class="soft">Une question ? <span class="sel">nexus.station.association@gmail.com</span></p>`;
+  <h3>Conditions d'inscription</h3>
+  <p>Bienvenue dans le formulaire de candidature pour NEXUS STATION Vol.4 qui aura lieu en juin 2027 🕺✨</p>
+  <p>Il sera ouvert <b>du 03 décembre 2026 au 03 janvier 2027 à 23h59</b> (UTC+1, heure d'hiver en France métropolitaine).</p>
+  <p>Avant tout dépôt de candidature, la lecture du règlement est obligatoire.</p>
+  <p>Les sélections pour les stands artistes se font sous vote d'un jury, après la fermeture des candidatures. La date de réponse au formulaire n'aura aucune incidence sur la sélection !</p>
+  <p>Les candidatures sont ouvertes à tous.tes les créateur.rices et collectifs (illustration, graphisme, BD, tatouage, design, volume, bijoux).</p>
+  <p><b>Détail du programme :</b></p>
+  <ul class="prog">
+    <li>Vendredi 11 juin 2027 : DJ set d'ouverture le soir.</li>
+    <li>Samedi 12 juin 2027 : ateliers créatifs + autres activités, marché de créateur.rices toute la journée.</li>
+    <li>Dimanche 13 juin 2027 : ateliers créatifs + autres activités, marché de créateur.rices toute la journée.</li>
+  </ul>
+  <p><b>Lieu de l'événement :</b><br>L'Aiguillage (aux Frigos de Paris)<br>19 rue des Frigos<br>75013, Paris</p>
+  <p class="soft">L'association Nexus Station se réserve le droit d'accepter ou de refuser toute candidature selon la cohérence artistique entre les exposant.e.s et les contraintes d'espace. Toutefois, il est important de noter qu'un refus de notre part ne signifie pas que votre travail ne nous a pas touché ou intéressé ! Beaucoup de facteurs entrent en jeu lors de la sélection, comme la diversité graphique entre les exposant.e.s, la mixité, la diversité des médiums, etc.</p>
+  <p class="soft">En cas de refus, nous vous conseillons fortement de retenter votre chance lors des prochaines éditions !</p>
+  <p class="soft">Pour toute question, vous pouvez nous contacter à l'adresse suivante : <span class="sel">nexus.station.association@gmail.com</span></p>`;
 
 /* Le règlement complet, mot pour mot comme dans le formulaire. Il est signé à la fin.
    Changer REGLEMENT_VERSION à chaque modification : on sait ainsi quelle version chaque personne a signée. */
-const REGLEMENT_VERSION = "Vol.4 du 03/12/2026";
+const REGLEMENT_VERSION = "Vol.4 du 03/12/2026, v2";
 const REGLEMENT = `
 <h3>Obligations des exposant.e.s</h3>
 <h4>1. Communication et réactivité</h4>
-<p>Pour candidater, il vous suffit de remplir le formulaire avec un portfolio PDF (10 mo maximum) à jour représentatif de votre candidature au global, soit en tant qu'artiste seul.e sur le stand, soit à plusieurs. Précisez bien la nature de votre activité et des produits que vous comptez vendre.</p>
-<p>Si votre candidature est retenue, vous aurez 15 jours à compter de l'envoi du mail de sélection pour valider votre place en nous faisant parvenir :</p>
-<ul><li>Un justificatif d'activité déclarée de moins de 3 mois, pour chaque artiste exposant.e sur le stand (extrait Kbis, extrait RNE, avis de situation Sirene, ou attestation d'affiliation artiste-auteur)</li>
+<p>Pour candidater, il vous suffit de remplir le formulaire avec un <b>portfolio PDF (10 mo maximum)</b> à jour représentatif de votre candidature au global, soit en tant qu'artiste seul.e sur le stand, soit à plusieurs. <b>Précisez bien la nature de votre activité</b> et des produits que vous comptez vendre.</p>
+<p>Si votre candidature est retenue, vous aurez <b>15 jours à compter de l'envoi du mail de sélection</b> pour valider votre place en nous faisant parvenir :</p>
+<ul><li>Un justificatif d'activité déclarée de moins de 3 mois, pour chaque artiste exposant.e sur le stand (extrait Kbis, extrait RNE, avis de situation Sirene, ou attestation d'affiliation artiste-auteur).</li>
 <li>Le règlement de votre stand, par virement bancaire (voir article 2).</li>
-<li>Une attestation d'assurance responsabilité civile couvrant votre activité, par personne exposant sur le stand (non obligatoire pour les activités non à risque mais vivement recommandé (voir : Responsabilité, article 6)</li></ul>
-<p>Concernant l'assurance : les activités liées au tatouage, à la bijouterie et aux créations en volume ou fragiles sont considérées comme à risque. Les activités de print, fanzine et illustration sont considérées comme sans risque particulier.</p>
-<p>Si vous disposez déjà d'une assurance, merci de nous transmettre votre attestation sous 15 jours suite au mail de sélection. Pour les activités à risque, vous disposez d'un délai d'un mois à compter de l'envoi du mail de sélection pour souscrire une assurance si vous n'en avez pas déjà une et nous transmettre votre attestation afin de valider votre participation.</p>
+<li>Une attestation d'assurance responsabilité civile couvrant votre activité, par personne exposant sur le stand (non obligatoire pour les activités non à risque mais vivement recommandé, voir : Responsabilité, article 6).</li></ul>
+<p><b>Concernant l'assurance :</b> les activités liées au tatouage, à la bijouterie et aux créations en volume ou fragiles sont considérées comme à risque. Les activités de print, fanzine et illustration sont considérées comme sans risque particulier.</p>
+<p>Si vous disposez déjà d'une assurance, merci de nous transmettre votre attestation sous 15 jours suite au mail de sélection. Pour les activités à risque, vous disposez d'un <b>délai d'un mois</b> à compter de l'envoi du mail de sélection pour souscrire une assurance si vous n'en avez pas déjà une et nous transmettre votre attestation afin de valider votre participation.</p>
 <p>Sans retour de votre part dans ce délai, votre place pourra être attribuée à un.e autre candidat.e.</p>
-<p>Tous.tes les exposant.e.s sélectionné.e.s s'engagent par ailleurs à rejoindre le serveur Discord de Nexus Station et à rester réactif.ve.s aux communications de l'organisation suite à leurs sélection.<br>
+<p>Tous.tes les exposant.e.s sélectionné.e.s s'engagent par ailleurs à <b>rejoindre le serveur Discord de Nexus Station</b> et à rester réactif.ve.s aux communications de l'organisation suite à leurs sélection.<br>
 En cas de manquement répété et injustifié à cette obligation, l'organisation se réserve le droit de vous exclure de l'événement sans remboursement.</p>
 <p>Les informations importantes, coordinations logistiques et échanges entre exposant.e.s se feront via Discord.</p>
 <h4>2. Participation financière</h4>
 <p>Une participation financière est demandée selon la taille du stand :</p>
-<ul><li>Stand moyen (120 × 60 cm) : petite table + 1 chaise, 1 pass stand inclus : 100 €</li>
-<li>Stand grand (180 × 60 cm) : table standard + 2 chaises, 1 pass stand inclus : 150 €</li></ul>
+<ul><li><b>Stand moyen</b> (120 × 60 cm) : petite table, 1 pass stand inclus : <b>100 €</b>.</li>
+<li><b>Stand grand</b> (180 × 60 cm) : table standard, 1 pass stand inclus : <b>150 €</b>.</li></ul>
+<p>Les chaises demandées en plus ne sont pas facturées.</p>
 <p>Le partage de stand est possible, il suffit de l'indiquer dans le formulaire.</p>
-<p>Le règlement du stand se fait par virement bancaire, dans les 15 jours suivant l'envoi du mail de sélection. Les modalités de paiement sont dans ce mail.</p>
+<p>Le règlement du stand se fait <b>par virement bancaire, dans les 15 jours</b> suivant l'envoi du mail de sélection. Les modalités de paiement sont dans ce mail.</p>
 <p>Chaque pass donne droit, par personne :</p>
-<ul><li>à 1 repas par jour (option végétarienne et végane disponible)</li>
-<li>à 2 boissons par jour</li>
-<li>à une invitation pour la soirée d'ouverture</li></ul>
-<p>Les pass sont avantageux : l'invitation à la soirée d'ouverture est gratuite, et les repas sont facturés au prix des matières premières, donc à prix de courses, sans marge de notre part. Ils nous permettent aussi de savoir combien d'exposant.e.s et d'aides sont présent.e.s pendant l'événement.</p>
-<p>Un pass stand supplémentaire coûte 20 €.</p>
-<p>Si vous êtes plusieurs artistes sur un grand stand, chaque artiste en plus de vous doit obligatoirement avoir un pass supplémentaire.</p>
+<ul><li>à 1 repas par jour (option végétarienne et végane disponible) ;</li>
+<li>à 2 boissons par jour ;</li>
+<li>à une invitation pour la soirée d'ouverture.</li></ul>
+<p>Les pass sont avantageux : l'invitation à la soirée d'ouverture est <b>gratuite</b>, et les repas sont facturés au prix des matières premières, donc <b>à prix de courses, sans marge de notre part</b>. Ils nous permettent aussi de savoir combien d'exposant.e.s et d'aides sont présent.e.s pendant l'événement.</p>
+<p>Un pass stand supplémentaire coûte <b>20 €</b>.</p>
+<p>Si vous êtes plusieurs artistes sur un grand stand, chaque artiste en plus de vous doit <b>obligatoirement</b> avoir un pass supplémentaire.</p>
 <p>Vous pouvez être accompagné.e d'une ou plusieurs aides. Nous vous conseillons de leur prendre un pass supplémentaire, pour qu'elles aient aussi leur repas, leurs boissons et leur invitation.</p>
-<p>Il ne peut pas y avoir plus de 4 personnes sur un même stand, avec ou sans pass.</p>
+<p>Il ne peut pas y avoir <b>plus de 4 personnes sur un même stand</b>, avec ou sans pass.</p>
 <p>Par ailleurs, l'association s'engage à proposer aux artistes des avantages préférentiels pendant la durée de l'événement (voir : Droits et données personnelles, article 3).</p>
 <h4>3. Soutien à l'association</h4>
-<p>Fourniture de visuels merchandising : chaque exposant.e s'engage à fournir 3 à 5 visuels (déjà existants) pour le merchandising et la communication de Nexus Station.</p>
+<p><b>Fourniture de visuels merchandising :</b> chaque exposant.e s'engage à fournir <b>3 à 5 visuels</b> (déjà existants) pour le merchandising et la communication de Nexus Station.</p>
 <p>Ces créations permettront de soutenir financièrement l'association pour cette édition et celles à venir, ainsi que de créer une identité visuelle commune. Cela permet aussi de rémunérer les personnes qui ne travaillent pas bénévolement et de couvrir les frais généraux du festival.</p>
-<p>Les visuels fournis pourront être utilisés sur divers supports définis au préalable avec l'accord des exposant.e.s.</p>
+<p>Les visuels fournis pourront être utilisés sur divers supports définis au préalable <b>avec l'accord des exposant.e.s</b>.</p>
 <h4>4. Politique anti-IA</h4>
-<p>⚠️ L'utilisation d'intelligence artificielle pour la création des œuvres exposées est strictement interdite.<br>
-Tout manquement à cette règle entraînera l'exclusion immédiate de l'événement sans remboursement.</p>
+<p>⚠️ L'utilisation d'intelligence artificielle pour la création des œuvres exposées est <b>strictement interdite</b>.<br>
+Tout manquement à cette règle entraînera <b>l'exclusion immédiate de l'événement sans remboursement</b>.</p>
 <h4>5. NSFW</h4>
-<p>Les contenus NSFW (à caractère pornographique, gore, extrêmement violent) ne sont pas acceptés sur les stands.</p>
+<p>Les contenus NSFW (à caractère pornographique, gore, extrêmement violent) <b>ne sont pas acceptés</b> sur les stands.</p>
 <h4>6. Responsabilité</h4>
-<p>L'exposant.e demeure seul.e responsable de la surveillance de son stand, de ses produits et de son matériel pendant toute la durée de l'événement (installation et démontage compris), ainsi que les dommages causés par lui/elle/iel ou à son stand à autrui. L'association ne peut être tenue responsable des vols, pertes ou dégradations subis par les biens de l'exposant.e. L'assurance de responsabilité civile professionnel n'est pas obligatoire pour les activités non à risque mais reste vivement recommandé par l'association.</p>
+<p>L'exposant.e demeure <b>seul.e responsable</b> de la surveillance de son stand, de ses produits et de son matériel pendant toute la durée de l'événement (installation et démontage compris), ainsi que les dommages causés par lui/elle/iel ou à son stand à autrui. L'association ne peut être tenue responsable des vols, pertes ou dégradations subis par les biens de l'exposant.e. L'assurance de responsabilité civile professionnel n'est pas obligatoire pour les activités non à risque mais reste vivement recommandé par l'association.</p>
 <p>Nous recommandons vivement d'être accompagné.e d'une personne supplémentaire pour assurer la gestion du stand, notamment lors des pauses. Si ce n'est pas possible, merci d'en informer l'organisation à l'avance, afin que nous puissions, dans la mesure du possible, prévoir la présence d'un.e bénévole pour vous assister.</p>
 <h4>7. Respect et sécurité</h4>
 <p>Nexus Station doit rester un lieu où tout le monde se sent bien : exposant.e.s, staff, bénévoles et public. Ces règles valent pour toute personne présente sur l'événement, ainsi que sur le Discord et les réseaux de l'association.</p>
-<p>⚠️ Sont interdits et ne seront pas tolérés :</p>
-<ul><li>le harcèlement (moral, sexuel ou en ligne) : des propos ou comportements répétés qui dégradent les conditions de vie d'une personne, portent atteinte à sa dignité ou créent un environnement intimidant, hostile ou offensant ;</li>
+<p>⚠️ <b>Sont interdits et ne seront pas tolérés :</b></p>
+<ul><li>le harcèlement (moral, sexuel ou en ligne) : des propos ou comportements répétés qui dégradent les conditions de vie d'une personne, portent atteinte à sa dignité ou créent un environnement intimidant, hostile ou offensant.</li>
 <li>les violences physiques et les menaces.</li>
 <li>les violences sexuelles et sexistes : agression sexuelle, viol, outrage sexiste ou sexuel.</li>
 <li>les discriminations, injures et propos haineux fondés notamment sur l'origine, la nationalité, la religion, le genre, l'orientation sexuelle, l'identité de genre, l'âge, le handicap, l'état de santé ou l'apparence physique (racisme, sexisme, homophobie, transphobie, grossophobie, validisme, etc.).</li></ul>
 <p>Ces comportements peuvent constituer des infractions pénales, dont leur auteur.e est personnellement responsable.</p>
-<p>Les conflits entre personnes. Les désaccords, tensions et petites embrouilles entre participant.e.s, ne nous concernent pas. On compte sur vous pour les laisser en dehors de l'événement.</p>
-<p>Les faits graves. En revanche, si vous avez subi des faits pénalement répréhensibles de la part d'un.e autre exposant.e sélectionné.e (ou de toute autre personne présente sur l'événement), que ce soit avant ou pendant l'organisation de Nexus Station, ne restez pas seul.e avec ça : venez nous en parler, sans crainte. Vous pouvez nous contacter en privé, par message privé Discord à un.e membre de l'organisation ou par e-mail à nexus.station.association@gmail.com. Les signalements sont traités de façon confidentielle. Nous prenons chaque signalement au sérieux et accordons une attention particulière à la parole des personnes qui nous en font part.</p>
+<p><b>Les conflits entre personnes.</b> Les désaccords, tensions et petites embrouilles entre participant.e.s, ne nous concernent pas. On compte sur vous pour les laisser en dehors de l'événement.</p>
+<p><b>Les faits graves.</b> En revanche, si vous avez subi des faits pénalement répréhensibles de la part d'un.e autre exposant.e sélectionné.e (ou de toute autre personne présente sur l'événement), que ce soit avant ou pendant l'organisation de Nexus Station, <b>ne restez pas seul.e avec ça : venez nous en parler, sans crainte.</b> Vous pouvez nous contacter en privé, par message privé Discord à un.e membre de l'organisation ou par e-mail à nexus.station.association@gmail.com. Les signalements sont traités <b>de façon confidentielle</b>. Nous prenons chaque signalement au sérieux et accordons une attention particulière à la parole des personnes qui nous en font part.</p>
 <p>L'organisation se réserve le droit de refuser une candidature, de retirer un.e exposant.e de la sélection ou de l'exclure de l'événement sur la base d'un signalement qu'elle juge sérieux.</p>
 <h3>Droits et données personnelles</h3>
 <h4>1. Droit à l'image</h4>
 <p>En participant à NEXUS STATION Vol.4, les exposant.e.s acceptent que leurs œuvres, leur stand et leur personne puissent être photographié.e.s et filmé.e.s dans le cadre de la communication de l'événement.</p>
 <p>Ces images pourront être utilisées pour la promotion de futurs événements, les réseaux sociaux officiels et la billetterie.</p>
-<p>Retrait de l'image : tout.e exposant.e peut demander le retrait de son image en contactant l'organisation par e-mail ou via Discord.</p>
+<p><b>Retrait de l'image :</b> tout.e exposant.e peut demander le retrait de son image en contactant l'organisation par e-mail ou via Discord.</p>
 <h4>2. Confidentialité et protection des données</h4>
-<p>Les données personnelles collectées (nom, contact, portfolio) sont uniquement utilisées dans le cadre de l'organisation de l'événement. Elles seront conservées 2 ans à compter de leur date d'enregistrement.</p>
-<p>Droit d'accès et de rectification : chaque candidat.e peut demander l'accès, la modification ou la suppression de ses données personnelles.</p>
+<p>Les données personnelles collectées (nom, contact, portfolio) sont uniquement utilisées dans le cadre de l'organisation de l'événement. Elles seront <b>conservées 2 ans</b> à compter de leur date d'enregistrement.</p>
+<p><b>Droit d'accès et de rectification :</b> chaque candidat.e peut demander l'accès, la modification ou la suppression de ses données personnelles.</p>
 <h4>3. Engagement de l'association</h4>
 <p>Nexus Station s'engage à assurer des conditions de participation équitables et adaptées :</p>
-<ul><li>Accès à un repas et deux boissons par jour par personne possédant un pass stand</li>
-<li>Une invitation pour la soirée d'ouverture par personne possédant un pass stand</li>
-<li>Rémunération des artistes intervenant lors d'activités annexes (ateliers créatifs, show pour le DJ set, etc.), selon un barème communiqué à l'avance</li>
-<li>Accompagnement dans la mesure du possible et disponibilité de l'équipe organisatrice en amont et pendant l'événement (questions, besoins matériels, accompagnement pour première participation à un marché de créateur.rices, etc.)</li>
-<li>Globalement, on s'engage à vous faire passer un super moment avec nous 🩷</li></ul>
+<ul><li>Accès à un repas et deux boissons par jour par personne possédant un pass stand.</li>
+<li>Une invitation pour la soirée d'ouverture par personne possédant un pass stand.</li>
+<li><b>Rémunération des artistes</b> intervenant lors d'activités annexes (ateliers créatifs, show pour le DJ set, etc.), selon un barème communiqué à l'avance.</li>
+<li>Accompagnement dans la mesure du possible et disponibilité de l'équipe organisatrice en amont et pendant l'événement (questions, besoins matériels, accompagnement pour première participation à un marché de créateur.rices, etc.).</li>
+<li>Globalement, on s'engage à vous faire passer un super moment avec nous. 🩷</li></ul>
 <h4>4. Droit de retrait</h4>
-<p>Jusqu'à 90 jours avant l'événement : remboursement du stand – 20 % de frais de gestion<br>
-Jusqu'à 45 jours avant l'événement : remboursement du stand – 40 % de frais de gestion<br>
-Après 45 jours : aucun remboursement (sauf cas de force majeure justifié)</p>
+<p><b>Jusqu'à 90 jours avant l'événement :</b> remboursement du stand – 20 % de frais de gestion.<br>
+<b>Jusqu'à 45 jours avant l'événement :</b> remboursement du stand – 40 % de frais de gestion.<br>
+<b>Après 45 jours :</b> aucun remboursement (sauf cas de force majeure justifié).</p>
 <h4>5. Droit d'auteur et de vente</h4>
-<p>Les créations vendues sur les stands (prints, objets, tatouages, etc.) restent la propriété exclusive des artistes. L'association ne perçoit aucun pourcentage ni commission sur ces ventes.</p>
+<p>Les créations vendues sur les stands (prints, objets, tatouages, etc.) restent la propriété exclusive des artistes. L'association <b>ne perçoit aucun pourcentage ni commission</b> sur ces ventes.</p>
 <p>En revanche, l'association peut produire et vendre du merchandising officiel de l'événement à partir de visuels fournis par les artistes (voir obligations des exposant.e.s, article 3). Ces visuels sont cédés à titre gracieux et non exclusif, uniquement pour cette utilisation. Les recettes du merchandising reviennent intégralement à l'association. Les bénéfices générés serviront à rémunérer les personnes qui ne travaillent pas bénévolement sur le festival (identité visuelle, technicien.ne.s, cuisine, etc.).</p>
-<p>Chaque participant·e s'engage à présenter des créations personnelles et originales.</p>
+<p>Chaque participant.e s'engage à présenter des créations personnelles et originales.</p>
 <h4>6. Annulation</h4>
 <p>L'association Nexus Station se réserve le droit d'annuler ou de reporter l'événement en cas de force majeure, de circonstances indépendantes de sa volonté ou de tout événement rendant impossible la tenue de l'édition (ex. : situation sanitaire, incendie, problèmes techniques graves, intempéries majeures, etc.).</p>
 <p>Dans ce cas, les exposant.e.s déjà inscrit.e.s seront intégralement remboursé.e.s des montants versés pour le stand, dans les meilleurs délais. L'association s'efforcera également de communiquer rapidement toute information relative à la nouvelle date ou aux conditions du report.</p>
 <h4>7. Contact et questions</h4>
-<p>Pour toute question concernant vos droits ou ce règlement : nexus.station.association@gmail.com</p>
+<p>Pour toute question concernant vos droits ou ce règlement : nexus.station.association@gmail.com.</p>
 <h4>8. Acceptation du règlement</h4>
-<p>En soumettant sa candidature, le.a créateur.rice ou le duo/ collectif déclare avoir lu, compris et accepté l'intégralité de ce règlement.</p>
+<p>En soumettant sa candidature, le.a créateur.rice ou le duo/ collectif déclare <b>avoir lu, compris et accepté l'intégralité de ce règlement</b>.</p>
 <p>L'association Nexus Station se réserve le droit de modifier ce règlement en cas de nécessité, avec information préalable des candidat.e.s et exposant.e.s.</p>
 <p>L'association Nexus Station se réserve le droit d'accepter ou de refuser toute candidature, et de retirer un.e exposant.e de la sélection pour non respect du règlement.</p>`;
 
@@ -564,7 +574,7 @@ const SECTIONS = [
 function progress(i, total, id) {
   document.getElementById("bar").style.width = Math.round(i / total * 100) + "%";
   const s = SECTIONS.find(s => s.ids.includes(id));
-  document.getElementById("step").textContent = i >= total ? "Terminé" : `${s ? s.name + " · " : ""}${i + 1} / ${total}`;
+  document.getElementById("step").textContent = i >= total ? "Terminé" : `${s ? s.name + " " : ""}${i + 1}/${total}`;
 }
 
 /* --- un champ de réponse par type de question --- */
@@ -639,7 +649,7 @@ function ask(q) {
         if (q.accept && f.type && f.type !== q.accept) return err.textContent = "Il faut un fichier PDF.";
         if (f.size > q.maxMB * 1024 * 1024) return err.textContent = `Ce fichier fait ${(f.size / 1048576).toFixed(1).replace(".", ",")} Mo, la limite est de ${q.maxMB} Mo. Essaie de l'exporter en plus léger.`;
         files[q.id] = f;
-        done(`${f.name} (${(f.size / 1048576).toFixed(1).replace(".", ",")} Mo)`, `📎 ${f.name}`);
+        done(`${f.name} (${(f.size / 1048576).toFixed(1).replace(".", ",")} Mo)`, f.name);
       };
       const box = el("div", "choices"); box.append(input, pick); dock.append(box, err); skipRow();
     }
@@ -650,7 +660,7 @@ function ask(q) {
       const redo = el("button", "btn ghost", "Tout recommencer");
       redo.onclick = () => { if (confirm("Effacer toutes tes réponses et recommencer ?")) { clearDraft(); location.reload(); } };
       const ok = el("button", "btn primary", "Tout est bon, je signe");
-      ok.onclick = () => done("ok", "C'est tout bon 👍");
+      ok.onclick = () => done("ok", "C'est tout bon 🕺✨");
       box.append(redo, ok); dock.appendChild(box);
     }
     else if (q.type === "rules") {
@@ -687,8 +697,8 @@ function ask(q) {
         lu.disabled = c1.disabled = true; canvas.style.pointerEvents = "none"; card.querySelector("#sig-clear").remove();
         preuve = { qui, email: answers.email, quand, iso: d.toISOString(), version: REGLEMENT_VERSION, hash, mention: lu.value.trim() };
         addCard(preuveHTML());
-        done(`Signé par ${qui} ${quand}, règlement ${REGLEMENT_VERSION}, empreinte ${hash.slice(0, 16)}…`,
-             `✍️ Règlement signé\n${qui}, ${quand}`);
+        done(`Signé par ${qui} ${quand}, règlement ${REGLEMENT_VERSION}`,
+             `Règlement signé\n${qui}, ${quand}`);
       };
     }
     else if (q.type === "send") {
@@ -748,10 +758,8 @@ function preuveHTML() {
     <dt>E-mail</dt><dd>${esc(preuve.email)}</dd>
     <dt>Date</dt><dd>${esc(preuve.quand)}</dd>
     <dt>Mention</dt><dd>${esc(preuve.mention)}</dd>
-    <dt>Document</dt><dd>Règlement ${esc(preuve.version)}</dd>
-    <dt>Empreinte</dt><dd class="mono">${esc(preuve.hash)}</dd></dl>
-    <img class="sig-img" src="${files.signature}" alt="Signature de ${esc(preuve.qui)}">
-    <p class="soft">L'empreinte est calculée à partir du texte exact du règlement : si un seul mot changeait, elle serait différente.</p>`;
+    <dt>Document</dt><dd>Règlement ${esc(preuve.version)}</dd></dl>
+    <img class="sig-img" src="${files.signature}" alt="Signature de ${esc(preuve.qui)}">`;
 }
 
 /* Instagram : on accepte un lien, un @ ou un nom de compte, et on garde toujours un lien */
@@ -787,11 +795,11 @@ function textField(q, onValue, onBack) {
   if (long) field.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   form.onsubmit = e => {
     e.preventDefault(); let v = field.value.trim();
-    if (!v) return err.textContent = "Il me faut une réponse 🙂";
+    if (!v) return err.textContent = "Il me faut une réponse 🕺✨";
     if (q.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return err.textContent = "Cette adresse mail n'a pas l'air valide.";
     if (q.type === "tel" && v.replace(/\D/g, "").length < 9) return err.textContent = "Ce numéro a l'air incomplet.";
     if (q.type === "insta" && !(v = instaLinks(v))) return err.textContent = "Je n'arrive pas à lire ce compte. Colle le lien du profil, ou écris @toncompte.";
-    if (q.min && v.length < q.min) return err.textContent = "Dis-nous en un peu plus, juste une ou deux phrases 🙏";
+    if (q.min && v.length < q.min) return err.textContent = "Dis-nous en un peu plus, juste une ou deux phrases 🕺✨";
     onValue(v);
   };
   setTimeout(() => field.focus(), 50);
@@ -828,8 +836,8 @@ function screen(label) {
 /* Écran 1 : infos + stands + ce qu'il faut préparer */
 function ecranInfos() {
   return new Promise(resolve => {
-    screen("1 / 2 · Infos");
-    feed.insertAdjacentHTML("beforeend", `<div class="intro"><h1>Vol.4</h1><p>Candidature exposant·e · juin 2027</p></div>`);
+    screen("Infos 1/2");
+    feed.insertAdjacentHTML("beforeend", `<div class="intro"><h1>Vol.4</h1><p>Candidature exposant.e, juin 2027</p></div>`);
     addCard(INFOS);
     addCard(STANDS);
     addCard(`<h3>Avant de commencer, prépare :</h3><ul class="prep">${PREPA.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
@@ -852,8 +860,8 @@ function ecranInfos() {
 /* Écran 2 : le règlement en entier, tel quel. On ne peut commencer qu'après l'avoir lu. */
 function ecranReglement() {
   return new Promise(resolve => {
-    screen("2 / 2 · Règlement");
-    addCard(`<h3 class="big">Règlement · Nexus Station Vol.4</h3>
+    screen("Règlement 2/2");
+    addCard(`<h3 class="big">Règlement Nexus Station Vol.4</h3>
       <p class="soft">Lis-le avant de candidater : il sert de contrat entre toi et l'association, et tu le signeras à la fin de ta candidature.</p>${reglementHTML()}`);
     feed.scrollTop = 0;
     dock.innerHTML = `<label class="check"><input type="checkbox" id="lu-accueil"> J'ai lu le règlement de Nexus Station Vol.4.</label>`;
@@ -895,11 +903,11 @@ async function run() {
       meBubble(q, shownMap[q.id].t, shownMap[q.id].s);
       i++; continue;
     }
-    if (!welcomed && i > 0) { welcomed = true; await botSay("Re ! On reprend là où tu t'étais arrêté·e 👇"); }
+    if (!welcomed && i > 0) { welcomed = true; await botSay("Re ! On reprend là où tu t'étais arrêté.e 🕺✨"); }
     if (editing === q.id) await botSay("Ok, on change ça !");
     // Après une modification, les réponses suivantes sont réaffichées d'un coup :
     // on revient directement à la question où on en était.
-    else if (resumed) { resumed = false; await botSay("C'est modifié 👍 On reprend où tu en étais."); }
+    else if (resumed) { resumed = false; await botSay("C'est modifié 🕺✨ On reprend où tu en étais."); }
     for (const s of q.say) await botSay(say(s));
     const v = await ask(q);
     if (v && v.__goto) {
@@ -959,7 +967,7 @@ async function submit() {
   // le logo est parti avec la bulle « en train d'écrire » : le prochain message en recrée un
   if (!ok) {
     console.error("Envoi impossible :", why);
-    await botSay("Oups, l'envoi n'a pas marché 😕 Vérifie ta connexion et réessaie. Tes réponses sont gardées.");
+    await botSay("Oups, l'envoi n'a pas marché. Vérifie ta connexion et réessaie. Tes réponses sont gardées.");
     dock.innerHTML = "";
     const box = el("div", "choices"), retry = el("button", "btn primary", "Réessayer l'envoi");
     retry.onclick = () => { dock.innerHTML = ""; submit(); };
@@ -968,7 +976,7 @@ async function submit() {
   }
   clearDraft();
   feed.querySelectorAll(".msg.me[data-q]").forEach(b => { delete b.dataset.q; b.removeAttribute("title"); b.removeAttribute("role"); b.removeAttribute("tabindex"); b.removeAttribute("aria-label"); b.onkeydown = null; b.querySelector(".pen")?.remove(); });
-  await botSay("C'est envoyé 🎉 Merci pour ta candidature !");
+  await botSay("C'est envoyé 🕺✨ Merci pour ta candidature !");
   await botSay("Tu vas recevoir à {email} une copie de tes réponses et le règlement signé. Garde bien ce mail, c'est ton accusé de réception.");
   await botSay("Pas de mail d'ici quelques minutes ? Regarde dans tes spams, ou écris-nous à nexus.station.association@gmail.com.");
 }
