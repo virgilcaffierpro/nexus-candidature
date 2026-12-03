@@ -100,6 +100,7 @@
   form.input { display: flex; gap: 8px; align-items: flex-end; }
   /* 16 px minimum : en dessous, l'iPhone zoome sur le champ et ne dézoome pas */
   form.input textarea, form.input input { flex: 1; font: 400 16px Lexend; padding: 13px 14px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); resize: none; border-radius: 0; outline: none; }
+  form.input input { min-width: 0; }
   form.input textarea:focus, form.input input:focus { box-shadow: 0 0 0 3px rgba(231,33,95,.25); }
   .err { color: var(--pink); font-size: 12px; margin: 6px 2px 0; min-height: 1em; }
   .mark { display: none; }
@@ -185,7 +186,7 @@
    set : réponses déduites automatiquement (pas de question en double)
    Les id qui commencent par "_" ne vont pas dans le récap.
    ========================================================= */
-const solo = a => a.formule === "Stand solo";
+const solo = a => a.formule === "Stand Solo";
 const nous = a => solo(a) ? "toi" : "vous";
 
 const FLOW = [
@@ -195,11 +196,8 @@ const FLOW = [
           "Quelle est ton adresse mail ? Toutes nos communications sur ta candidature passeront par elle."],
     id: "email", label: "Adresse e-mail", type: "email", placeholder: "ton@email.com" },
 
-  { say: ["Ton prénom, tel qu'il est écrit sur tes papiers ? C'est pour l'administratif."],
-    id: "prenomCivil", label: "Prénom (état civil)", type: "text", placeholder: "Prénom", autocomplete: "given-name" },
-
-  { say: ["Et ton nom de famille ?"],
-    id: "nomCivil", label: "Nom de famille", type: "text", placeholder: "Nom", autocomplete: "family-name" },
+  { say: ["Ton nom et ton prénom, tels qu'ils sont écrits sur tes papiers ? C'est pour l'administratif."],
+    id: "civil", label: "Nom et prénom (état civil)", type: "name" },
 
   { say: ["Comment veux-tu qu'on t'appelle ? Un nom d'usage, un pseudo…"],
     id: "usage", label: "Nom d'usage", type: "text", placeholder: "Nom d'usage ou pseudo", optional: "Comme mon prénom" },
@@ -214,8 +212,8 @@ const FLOW = [
     id: "adresse", label: "Adresse postale", type: "long", rows: 2, placeholder: "Numéro, rue, code postal, ville", min: 10, autocomplete: "street-address" },
 
   { say: ["Passons au stand 🕺✨", "Tu exposes seul.e, en duo ou en collectif ?"],
-    id: "formule", label: "Formule", type: "choice", options: ["Stand solo", "Stand duo", "Collectif"],
-    set: { "Stand solo": { nbArtistes: "1" }, "Stand duo": { nbArtistes: "2" } } },
+    id: "formule", label: "Formule", type: "choice", options: ["Stand Solo", "Stand Duo", "Collectif"],
+    set: { "Stand Solo": { nbArtistes: "1" }, "Stand Duo": { nbArtistes: "2" } } },
 
   { when: a => a.formule === "Collectif",
     say: ["Combien d'artistes exposeront sur le stand, sans compter les aides de stand ?"],
@@ -234,16 +232,17 @@ const FLOW = [
   { say: [a => solo(a) ? "Ton pseudo Discord ? On le partagera sur notre serveur." : "Les pseudos Discord de tous les artistes du stand ? On les partagera sur notre serveur."],
     id: "discord", label: "Pseudo(s) Discord", type: "text", placeholder: "Pseudo Discord" },
 
-  { say: [a => solo(a) ? "Le lien de ton Instagram ? Tu peux aussi juste écrire ton @." : "Les liens Instagram de chaque artiste ? Tu peux aussi juste écrire les @, séparés par une virgule."],
-    id: "instagram", label: "Instagram", type: "insta", placeholder: "instagram.com/toncompte ou @toncompte", optional: "Pas d'Instagram" },
+  { say: [a => solo(a) ? "Ton Instagram ou un autre réseau social ? Colle le lien, ou écris juste ton @ Instagram." : "L'Instagram ou un autre réseau social de chaque artiste ? Colle les liens, ou écris les @ Instagram, séparés par une virgule."],
+    id: "instagram", label: "Instagram ou autre réseau social", type: "insta", placeholder: "@toncompte ou lien du profil", optional: "Pas de réseau social" },
 
   { say: ["Tu as déjà fait des marchés de créateur.rices ? Ça n'a aucun impact sur la sélection."],
-    id: "experience", label: "Expérience des marchés", type: "choice", options: ["Oui, plusieurs", "Pas beaucoup", "Non, ce sera mon premier"] },
+    id: "experience", label: "Expérience des marchés", type: "choice", options: ["Oui j'en ai déjà fait plusieurs", "Non ce sera mon premier", "Pas beaucoup"] },
 
   { say: ["Quelle taille de stand tu voudrais ? Chaque stand comprend 1 pass."],
     id: "taille", label: "Taille du stand", type: "choice",
     options: ["Stand moyen : 120 × 60 cm, petite table, 1 pass inclus, 100 €",
-              "Stand grand : 180 × 60 cm, table standard, 1 pass inclus, 150 €"] },
+              "Stand grand : 180 × 60 cm, table standard, 1 pass inclus, 150 €",
+              "Je ne sais pas encore"] },
 
   { say: ["Tu as besoin d'un raccordement électrique sur le stand ?"],
     id: "elec", label: "Électricité", type: "choice", options: ["Oui", "Non", "Je ne sais pas encore"] },
@@ -251,11 +250,11 @@ const FLOW = [
   { say: ["Tu veux des pass en plus ? C'est 20 € le pass.",
           "Un pass donne droit, par personne, à 1 repas par jour (option végétarienne et végane), 2 boissons par jour et une invitation à la soirée d'ouverture.", "La soirée d'ouverture est gratuite, et les repas sont à prix de courses, sans marge de notre part.",
           "Si vous êtes plusieurs artistes sur un grand stand, chaque artiste en plus doit avoir son pass. Et 4 personnes maximum par stand."],
-    id: "pass", label: "Pass supplémentaires", type: "choice", options: ["Non", "1", "2", "3", "Je ne sais pas encore"] },
+    id: "pass", label: "Pass supplémentaires", type: "choice", options: ["1", "2", "3", "Je ne sais pas encore", "Non"] },
 
   { say: ["Tu as déjà animé un atelier créatif, ou ça te tenterait d'en tenir un ? Les artistes qui animent des ateliers sont rémunéré.e.s."],
     id: "atelier", label: "Atelier créatif", type: "choice",
-    options: ["Oui", "Non", "Jamais fait, mais ça m'intéresse (moi ou quelqu'un du stand)"] },
+    options: ["Oui", "Non", "Je ne l'ai encore jamais fait mais ça pourrait m'intéresser ! (ou d'autres personnes sur mon stand)"] },
 
   { when: a => a.atelier && a.atelier !== "Non",
     say: ["Trop bien ! Dans quelle discipline ? Par exemple linogravure, portrait…"],
@@ -564,7 +563,7 @@ async function botSay(text) {
 
 /* Sections : elles regroupent le récap et nomment l'étape en cours dans l'en-tête */
 const SECTIONS = [
-  { name: "Toi", ids: ["email", "prenomCivil", "nomCivil", "usage", "pronom", "tel", "adresse"] },
+  { name: "Toi", ids: ["email", "civil", "usage", "pronom", "tel", "adresse"] },
   { name: "Le stand", ids: ["formule", "nbArtistes", "stand", "description", "pseudos", "discord", "instagram", "experience"] },
   { name: "Options", ids: ["taille", "elec", "pass", "atelier", "discipline"] },
   { name: "Portfolio", ids: ["portfolio", "remarques"] },
@@ -637,6 +636,23 @@ function ask(q) {
       };
       box.classList.add("multi-row"); box.appendChild(ok);
       dock.append(el("div", "hint", "Plusieurs choix possibles"), box); skipRow();
+    }
+    else if (q.type === "name") {
+      const form = el("form", "input");
+      const mk = (ph, ac, v) => { const f = document.createElement("input"); f.type = "text"; f.placeholder = ph; f.autocomplete = ac; f.value = v || ""; return f; };
+      const nom = mk("Nom", "family-name", answers.nomCivil), prenom = mk("Prénom", "given-name", answers.prenomCivil);
+      nom.setAttribute("aria-label", "Nom"); prenom.setAttribute("aria-label", "Prénom");
+      const send = el("button", "btn primary", "→"); send.type = "submit"; send.setAttribute("aria-label", "Envoyer");
+      const err = el("div", "err");
+      form.append(nom, prenom, send); dock.append(form, err);
+      form.onsubmit = e => {
+        e.preventDefault();
+        const n = nom.value.trim(), pr = prenom.value.trim();
+        if (!n || !pr) return err.textContent = "Il me faut ton nom et ton prénom 🕺✨";
+        answers.nomCivil = n; answers.prenomCivil = pr;
+        done(`${n} ${pr}`);
+      };
+      setTimeout(() => nom.focus(), 50);
     }
     else if (q.type === "file") {
       const input = document.createElement("input");
@@ -766,7 +782,9 @@ function preuveHTML() {
 function instaLinks(v) {
   const out = [];
   for (const raw of v.split(/[\s,;]+/).filter(Boolean)) {
-    const h = raw.replace(/^https?:\/\//i, "").replace(/^(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
+    const bare = raw.replace(/^https?:\/\//i, "");
+    if (!/^(www\.)?instagram\.com\//i.test(bare) && /^([a-z0-9-]+\.)+[a-z]{2,}(\/|$)/i.test(bare)) { out.push("https://" + bare); continue; }
+    const h = bare.replace(/^(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
     if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) return null;
     out.push("https://instagram.com/" + h);
   }
@@ -798,7 +816,7 @@ function textField(q, onValue, onBack) {
     if (!v) return err.textContent = "Il me faut une réponse 🕺✨";
     if (q.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return err.textContent = "Cette adresse mail n'a pas l'air valide.";
     if (q.type === "tel" && v.replace(/\D/g, "").length < 9) return err.textContent = "Ce numéro a l'air incomplet.";
-    if (q.type === "insta" && !(v = instaLinks(v))) return err.textContent = "Je n'arrive pas à lire ce compte. Colle le lien du profil, ou écris @toncompte.";
+    if (q.type === "insta" && !(v = instaLinks(v))) return err.textContent = "Je n'arrive pas à lire ce compte. Colle le lien du profil, ou écris ton @ Instagram.";
     if (q.min && v.length < q.min) return err.textContent = "Dis-nous en un peu plus, juste une ou deux phrases 🕺✨";
     onValue(v);
   };
