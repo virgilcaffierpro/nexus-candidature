@@ -927,7 +927,7 @@ async function run() {
 
 /* Adresse du script Google de l'asso (Déployer > Application Web > URL qui finit par /exec).
    Voir apps-script/GUIDE.md. */
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbyPKI6WralgAoryhkQCczpRcQnaHlodBgUBA-UXGu1Ji8jB46DccRywmKI60XZK568Bmg/exec";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwRCxq_cnAj4afZPdOzoP7uA5-JRTD88r65Ovcx1j0MmFKR52siM26pUiei7mMxY2vo/exec";
 
 const toBase64 = f => new Promise((ok, ko) => {
   const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(f);
