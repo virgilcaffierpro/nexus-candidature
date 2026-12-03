@@ -831,11 +831,18 @@ function el(tag, cls, text) {
 }
 
 /* Récap des réponses. editable = un bouton Modifier par ligne */
+/* Rappel de l'événement en tête du récap (non modifiable) */
+const EVENEMENT = `<h4>Nexus Station Vol.4</h4>
+  <div class="rrow"><span class="k">Programme</span><span class="v">Vendredi 11 juin 2027 : DJ set d'ouverture le soir.<br>Samedi 12 juin 2027 : ateliers créatifs + autres activités, marché de créateur.rices toute la journée.<br>Dimanche 13 juin 2027 : ateliers créatifs + autres activités, marché de créateur.rices toute la journée.</span></div>
+  <div class="rrow"><span class="k">Lieu</span><span class="v">L'Aiguillage (aux Frigos de Paris)<br>19 rue des Frigos<br>75013 Paris</span></div>
+  <div class="rrow"><span class="k">Fin des candidatures</span><span class="v">Le 03 janvier 2027 à 23h59</span></div>
+  <div class="rrow"><span class="k">Sélection</span><span class="v">Par vote d'un jury, après la fermeture des candidatures.</span></div>`;
+
 function recapHTML(editable) {
   const rows = FLOW.filter(q => q.label && q.type !== "rules" && q.id in answers && (!q.when || q.when(answers)));
   const val = q => esc(answers[q.id] || (shownMap[q.id]?.s ? shownMap[q.id].t : "—"));
   if (!editable) return "<dl>" + rows.map(q => `<dt>${esc(q.label)}</dt><dd>${val(q)}</dd>`).join("") + "</dl>";
-  return `<div class="recap">` + SECTIONS.map(s => {
+  return `<div class="recap">` + EVENEMENT + SECTIONS.map(s => {
     const qs = rows.filter(q => s.ids.includes(q.id));
     return qs.length ? `<h4>${s.name}</h4>` + qs.map(q => `<div class="rrow"><span class="k">${esc(q.label)}</span><span class="v">${val(q)}</span>${
       shownMap[q.id] ? `<button type="button" class="edit" data-edit="${q.id}" aria-label="Modifier : ${esc(q.label)}">Modifier</button>` : ""}</div>`).join("") : "";
